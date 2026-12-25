@@ -135,7 +135,7 @@ func (h *userHandler) UploadAvatar(c *gin.Context) {
 
 	path := fmt.Sprintf("images/%d-%s", userID, file.Filename)
 
-	err = c.SaveUploadedFile(file, path)
+	err = helper.SaveUploadedFile(file, path)
 	if err != nil {
 		data := gin.H{
 			"is_uplaoded" : false,
